@@ -27,6 +27,15 @@ interface DeveloperProfile {
 const developers: DeveloperProfile[] = [
   {
     id: 1,
+    nama: 'Aprian Tantomi',
+    nim: '25112104088',
+    alamat: 'Kota Bogor, RT 05/RW 11',
+    hp: '087762945021',
+    email: '25112104088@mhs.unesa.ac.id',
+    foto: fotoAprian,
+  },
+  {
+    id: 2,
     nama: 'Ninda Annisauth Thohir',
     nim: '25112104067',
     alamat: 'Perumahan Pusaka Kemantren, Ds. Mantren, Kec. Karangrejo Magetan',
@@ -35,7 +44,7 @@ const developers: DeveloperProfile[] = [
     foto: fotoNinda,
   },
   {
-    id: 2,
+    id: 3,
     nama: 'Diamantina Naswa Ferissa',
     nim: '25112104082',
     alamat:
@@ -45,7 +54,7 @@ const developers: DeveloperProfile[] = [
     foto: fotoNaswa,
   },
   {
-    id: 3,
+    id: 4,
     nama: 'Danty Yuana Zahrotulwahida',
     nim: '25112104085',
     alamat:
@@ -55,22 +64,13 @@ const developers: DeveloperProfile[] = [
     foto: fotoDanty,
   },
   {
-    id: 4,
+    id: 5,
     nama: 'Bunga Agustina Alfaidah',
     nim: '25112104086',
     alamat: 'Sukolilo, RT.26/08, Jiwan, Kab. Madiun',
     hp: '0895396135045',
     email: '25112104086@mhs.unesa.ac.id',
     foto: fotoBunga,
-  },
-  {
-    id: 5,
-    nama: 'Aprian Tantomi',
-    nim: '25112104088',
-    alamat: 'Kota Bogor, RT 05/RW 11',
-    hp: '087762945021',
-    email: '25112104088@mhs.unesa.ac.id',
-    foto: fotoAprian,
   },
 ]
 
