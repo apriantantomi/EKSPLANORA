@@ -12,6 +12,7 @@ import KeputusanPage from './pages/KeputusanPage'
 import KuisPage from './pages/KuisPage'
 import HasilKuisPage from './pages/HasilKuisPage'
 import SelesaiPage from './pages/SelesaiPage'
+import ProfilPengembangPage from './pages/ProfilPengembangPage'
 import { QuizProvider } from './context/QuizContext'
 import { ThemeProvider } from './context/ThemeContext'
 import { AudioProvider } from './context/AudioContext'
@@ -38,6 +39,7 @@ function App() {
                   <Route path="/kuis" element={<KuisPage />} />
                   <Route path="/hasil-kuis" element={<HasilKuisPage />} />
                   <Route path="/selesai" element={<SelesaiPage />} />
+                  <Route path="/profil" element={<ProfilPengembangPage />} />
                 </Routes>
               </HashRouter>
             </SmoothScroll>

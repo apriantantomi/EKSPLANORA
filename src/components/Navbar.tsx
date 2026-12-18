@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Home, BookOpen, Eye, HelpCircle } from 'lucide-react'
+import { Home, BookOpen, Eye, HelpCircle, Users } from 'lucide-react'
 import { motion } from 'motion/react'
 import ThemeToggle from './ThemeToggle'
 import BgmToggle from './BgmToggle'
@@ -9,6 +9,7 @@ const navLinks = [
   { to: '/materi', label: 'Materi', icon: BookOpen },
   { to: '/visualisasi', label: 'Visual', icon: Eye },
   { to: '/kuis', label: 'Kuis', icon: HelpCircle },
+  { to: '/profil', label: 'Profil', icon: Users },
 ]
 
 export default function Navbar() {
@@ -18,10 +19,10 @@ export default function Navbar() {
     <>
       {/* ================= DESKTOP TOP NAV ================= */}
       <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-3 pb-2 hidden md:block">
-        <div className="max-w-5xl mx-auto">
-          <nav className="glass-dark border border-white/15 dark:border-white/15 rounded-full px-5 py-2.5 flex items-center justify-between shadow-2xl backdrop-blur-2xl transition-colors">
+        <div className="max-w-6xl mx-auto">
+          <nav className="glass-dark border border-white/15 dark:border-white/15 rounded-full px-5 py-2.5 flex items-center justify-between gap-3 shadow-2xl backdrop-blur-2xl transition-colors">
             {/* Logo with One UI rounded pill */}
-            <Link to="/beranda" className="flex items-center gap-3 group">
+            <Link to="/beranda" className="flex items-center gap-3 group flex-shrink-0">
               <motion.div
                 whileHover={{ rotate: 12, scale: 1.08 }}
                 whileTap={{ scale: 0.95 }}
@@ -38,14 +39,14 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation Pills */}
-            <div className="flex items-center gap-1.5 bg-black/5 dark:bg-white/5 p-1 rounded-full border border-black/5 dark:border-white/10">
+            <div className="flex items-center gap-1 bg-black/5 dark:bg-white/5 p-1 rounded-full border border-black/5 dark:border-white/10">
               {navLinks.map(({ to, label, icon: Icon }) => {
                 const active = location.pathname.startsWith(to)
                 return (
                   <Link
                     key={to}
                     to={to}
-                    className={`relative flex items-center gap-2 px-5 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
+                    className={`relative flex items-center gap-1.5 px-3.5 lg:px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 whitespace-nowrap ${
                       active
                         ? 'text-white keep-white shadow-md'
                         : 'text-slate-600 dark:text-blue-200/80 hover:text-navy-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10'
@@ -58,8 +59,8 @@ export default function Navbar() {
                         transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                       />
                     )}
-                    <span className="relative z-10 flex items-center gap-2">
-                      <Icon size={16} />
+                    <span className="relative z-10 flex items-center gap-1.5">
+                      <Icon size={15} />
                       {label}
                     </span>
                   </Link>
@@ -68,10 +69,10 @@ export default function Navbar() {
             </div>
 
             {/* Right Controls: BGM Toggle, Theme Toggle & Badge */}
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2 flex-shrink-0">
               <BgmToggle showLabel={true} />
               <ThemeToggle showLabel={true} />
-              <span className="hidden lg:inline-block px-3.5 py-1.5 rounded-full bg-blue-500/10 dark:bg-blue-500/15 border border-blue-400/25 text-blue-700 dark:text-blue-200 text-xs font-semibold">
+              <span className="hidden xl:inline-block px-3.5 py-1.5 rounded-full bg-blue-500/10 dark:bg-blue-500/15 border border-blue-400/25 text-blue-700 dark:text-blue-200 text-xs font-semibold">
                 Bahasa Indonesia
               </span>
             </div>
@@ -95,15 +96,15 @@ export default function Navbar() {
       </div>
 
       {/* ================= MOBILE BOTTOM NAVIGATION (SAMSUNG ONE UI STYLE) ================= */}
-      <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden px-3 pb-3 pt-1">
-        <div className="glass-dark border border-white/20 dark:border-white/20 rounded-[28px] px-3 py-2 flex items-center justify-around shadow-[0_-8px_30px_rgba(0,0,0,0.35)] backdrop-blur-2xl">
+      <nav className="fixed bottom-0 left-0 right-0 z-50 md:hidden px-2 pb-3 pt-1">
+        <div className="glass-dark border border-white/20 dark:border-white/20 rounded-[28px] px-2 py-2 flex items-center justify-around shadow-[0_-8px_30px_rgba(0,0,0,0.35)] backdrop-blur-2xl">
           {navLinks.map(({ to, label, icon: Icon }) => {
             const active = location.pathname.startsWith(to)
             return (
               <Link
                 key={to}
                 to={to}
-                className="relative flex flex-col items-center justify-center py-1.5 px-3 rounded-2xl touch-manipulation"
+                className="relative flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl touch-manipulation"
               >
                 {active && (
                   <motion.div
@@ -117,10 +118,10 @@ export default function Navbar() {
                     active ? 'scale-110 text-white keep-white' : 'text-slate-500 dark:text-blue-300'
                   }`}
                 >
-                  <Icon size={20} strokeWidth={active ? 2.5 : 2} />
+                  <Icon size={19} strokeWidth={active ? 2.5 : 2} />
                 </span>
                 <span
-                  className={`relative z-10 text-[11px] font-semibold tracking-tight mt-0.5 transition-colors ${
+                  className={`relative z-10 text-[10px] font-semibold tracking-tight mt-0.5 transition-colors ${
                     active ? 'text-white keep-white' : 'text-slate-500 dark:text-blue-300/80'
                   }`}
                 >
